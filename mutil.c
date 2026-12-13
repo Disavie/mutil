@@ -1,0 +1,81 @@
+#include "./mutil.h"
+
+char *
+slices(const char *s, size_t i1, size_t i2){
+  if(i2 <= i1) return NULL;
+
+  size_t dist = i2-i1;
+  char *new = calloc(dist+1, sizeof(char));
+  strncpy(new, s+i1, dist);
+  //new[dist] = 0;
+  return new;
+}
+
+
+char *
+inserts(const char *s, const char *ins, size_t i){
+  char *new = calloc(strlen(s) + strlen(ins) + 1, sizeof(char));
+  strncpy(new, s, i);
+  strncpy(new+i, ins, strlen(ins));
+  strcpy(new+i+strlen(ins), s+i);
+  return new;
+}
+int 
+bits(int n, char *dest, size_t num){
+
+  int i = num - 1;
+  while(i >= 0 && n != 0){
+    dest[i] = (n & 1ULL) == 1 ? '1': '0';
+    n >>= 1;
+    i--;
+  }
+  return num - i;
+}
+void 
+print_bitsf(int n, int num, const char *fmt, ...){
+  if(num < 1)
+    num = sizeof(n) * 8;
+
+  char out[num + 1];
+  out[num] = 0;
+  int i = num - 1;
+  while(i >= 0){
+    out[i] = (n & 1ULL) == 1 ? '1': '0';
+    n >>= 1;
+    i--;
+  }
+  fprintf(stdout, "%-*.*s", num, num,out);
+
+  va_list ap;
+  va_start(ap, fmt);
+  vfprintf(stdout, fmt, ap);
+  va_end(ap);
+}
+void
+for_each(void *arr, size_t size, size_t n, void(*op)(void *, void *), void *arg){
+  for(size_t i = 0; i < n; i++){
+    op((char *)arr+(size*i), arg);
+  }
+}
+
+char *
+supper(char *s){
+  char *st = s;
+  while(*s){
+    if(isalpha(*s))
+      *s = *s & ~(UINT32_C(1) << 5);
+    s++;
+  }
+  return s = st;
+}
+
+char *
+slower(char *s){
+  char *st = s;
+  while(*s){
+    if(isalpha(*s))
+      *s = *s | (UINT32_C(1) << 5);
+    s++;
+  }
+  return s = st;
+}
