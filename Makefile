@@ -1,13 +1,18 @@
 LIB = libmutil.a
+INSTALL_LIB = ${HOME}/.local/lib/
+INSTALL_INC = ${HOME}/.local/include/
 
+.PHONY : lib mutli.o clea install
 
-.PHONY : lib mutli.o clea
+install : lib
+	cp  libmutil.a ${INSTALL_LIB}
+	cp  mutil.h 	 ${INSTALL_INC}
 
 lib : mutil.o
 	ar rcs ${LIB} $<
 
 mutil.o : mutil.c
-	gcc $< -o $@
+	gcc -c $< -o $@
 
 clean :
 	rm *.o *.a
