@@ -1,5 +1,23 @@
 #include "./mutil.h"
 
+mstring_t *
+create_mstring(const char *s){
+  mstring_t *ms = calloc(sizeof(mstring_t), 1);
+  if(ms == NULL){
+    return NULL;
+  }
+  ms->l = strlen(s);
+  ms->s = calloc(strlen(s) + 1, sizeof(char));
+  memcpy(ms->s, s, strlen(s) +1);
+  return ms;
+}
+
+void
+free_mstring(mstring_t*ms){
+  free(ms->s);
+  free(ms);
+}
+
 char *
 slices(const char *s, size_t i1, size_t i2){
   if(i2 <= i1) return NULL;

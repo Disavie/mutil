@@ -1,3 +1,4 @@
+CFLAGS = --std=c99 -Wall
 LIB = libmutil.a
 INSTALL_LIB = ${HOME}/.local/lib/
 INSTALL_INC = ${HOME}/.local/include/
@@ -12,7 +13,7 @@ lib : mutil.o
 	ar rcs ${LIB} $<
 
 mutil.o : mutil.c
-	gcc -c $< -o $@
+	cc ${CFLAGS} -c $< -o $@
 
 clean :
 	rm *.o *.a

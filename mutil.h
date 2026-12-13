@@ -20,7 +20,26 @@
   }
  *
  */
+/*
+ * string that contains char * and length (size_t)
+ */
+typedef struct{
+  char *s;
+  size_t l;
+}mstring_t;
 
+/*
+ * @s string to be turned into mstring
+ * @return allocated mstring_t, returns NULL an error and 
+ *  errno is set
+ *
+ */
+mstring_t * create_mstring(const char *s);
+/*
+ * @ms mstring
+ * frees ms
+ */
+void free_mstring(mstring_t*ms);
 
 /*
  * @s source string
