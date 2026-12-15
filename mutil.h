@@ -34,12 +34,12 @@ typedef struct{
  *  errno is set
  *
  */
-mstring_t * create_mstring(const char *s);
+mstring_t * m_create_mstring(const char *s);
 /*
  * @ms mstring
  * frees ms
  */
-void free_mstring(mstring_t*ms);
+void m_free_mstring(mstring_t*ms);
 
 /*
  * @s source string
@@ -48,7 +48,7 @@ void free_mstring(mstring_t*ms);
  *
  * @return allocated string or NULL if i2 <= i1
  */
-char * slices(const char *s, size_t i1, size_t i2);
+char * m_slices(const char *s, size_t i1, size_t i2);
 /*
  * @s source string
  * @ins string to be inserted
@@ -56,7 +56,7 @@ char * slices(const char *s, size_t i1, size_t i2);
  *
  * @return allocated string
  */
-char * inserts(const char *s, const char *ins, size_t i);
+char * m_inserts(const char *s, const char *ins, size_t i);
 /*
  * @n number to get the bits of
  * @dest place where the bits get written out
@@ -65,7 +65,7 @@ char * inserts(const char *s, const char *ins, size_t i);
  *
  * @return number of bits written
  */
-int bits(int n, char *dest, size_t num);
+int m_bits(int n, char *dest, size_t num);
 /*
  * @n number to get the bits of
  * @num number of bits to write
@@ -77,21 +77,35 @@ int bits(int n, char *dest, size_t num);
  *
  * @return number of bits written
  */
-void print_bitsf(int n, int num, const char *fmt, ...);
+void m_print_bitsf(int n, int num, const char *fmt, ...);
 
 /*
  * @s string
  * converts every char in s to uppercase
  * @return s
  */
-char * supper(char *s);
+char * m_supper(char *s);
 
 /*
  * @s string
  * converts every char in s to lowercase
  * @return s
  */
-char * slower(char *s);
+char * m_slower(char *s);
 
-void for_each(void *arr, size_t size, size_t n, void(*op)(void *, void *), void *arg);
+void m_for_each(void *arr, size_t size, size_t n, void(*op)(void *, void *), void *arg);
+
+/*
+ * @type stringified type name
+ *  ie "char" "int" etc..
+ *  @return size in bits of type
+ */
+size_t m_get_size_bits(const char *type);
+
+/*
+ * @strs array of strings
+ * @n length of strs
+ * @return index in strs of longest string
+ */
+int m_get_longest_str(const char **strs, size_t n);
 #endif

@@ -1,7 +1,7 @@
 #include "./mutil.h"
 
 mstring_t *
-create_mstring(const char *s){
+m_create_mstring(const char *s){
   mstring_t *ms = calloc(sizeof(mstring_t), 1);
   if(ms == NULL){
     return NULL;
@@ -13,13 +13,13 @@ create_mstring(const char *s){
 }
 
 void
-free_mstring(mstring_t*ms){
+m_free_mstring(mstring_t*ms){
   free(ms->s);
   free(ms);
 }
 
 char *
-slices(const char *s, size_t i1, size_t i2){
+m_slices(const char *s, size_t i1, size_t i2){
   if(i2 <= i1) return NULL;
 
   size_t dist = i2-i1;
@@ -31,7 +31,7 @@ slices(const char *s, size_t i1, size_t i2){
 
 
 char *
-inserts(const char *s, const char *ins, size_t i){
+m_inserts(const char *s, const char *ins, size_t i){
   char *new = calloc(strlen(s) + strlen(ins) + 1, sizeof(char));
   strncpy(new, s, i);
   strncpy(new+i, ins, strlen(ins));
@@ -39,7 +39,7 @@ inserts(const char *s, const char *ins, size_t i){
   return new;
 }
 int 
-bits(int n, char *dest, size_t num){
+m_bits(int n, char *dest, size_t num){
 
   int i = num - 1;
   while(i >= 0 && n != 0){
@@ -50,7 +50,7 @@ bits(int n, char *dest, size_t num){
   return num - i;
 }
 void 
-print_bitsf(int n, int num, const char *fmt, ...){
+m_print_bitsf(int n, int num, const char *fmt, ...){
   if(num < 1)
     num = sizeof(n) * 8;
 
@@ -70,14 +70,14 @@ print_bitsf(int n, int num, const char *fmt, ...){
   va_end(ap);
 }
 void
-for_each(void *arr, size_t size, size_t n, void(*op)(void *, void *), void *arg){
+m_for_each(void *arr, size_t size, size_t n, void(*op)(void *, void *), void *arg){
   for(size_t i = 0; i < n; i++){
     op((char *)arr+(size*i), arg);
   }
 }
 
 char *
-supper(char *s){
+m_supper(char *s){
   char *st = s;
   while(*s){
     if(isalpha(*s))
@@ -88,7 +88,7 @@ supper(char *s){
 }
 
 char *
-slower(char *s){
+m_slower(char *s){
   char *st = s;
   while(*s){
     if(isalpha(*s))
