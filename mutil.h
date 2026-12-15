@@ -66,6 +66,16 @@ char * m_inserts(const char *s, const char *ins, size_t i);
  * @return number of bits written
  */
 int m_bits(int n, char *dest, size_t num);
+
+/*
+ * @n number to get the bits of
+ * @dest place where the bits get written out
+ * @num number of bits to write
+ *  ex: bits(0x99, buffer, 8) will only write out 8 bits instead of 16
+ *
+ * @return number of bits written
+ */
+size_t m_bits2(unsigned n, char *dest, size_t num);
 /*
  * @n number to get the bits of
  * @num number of bits to write

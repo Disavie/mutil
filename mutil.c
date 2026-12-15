@@ -38,6 +38,14 @@ m_inserts(const char *s, const char *ins, size_t i){
   strcpy(new+i+strlen(ins), s+i);
   return new;
 }
+size_t
+m_bits2(unsigned n, char *dest, size_t num){
+  for(size_t i = num; i-- > 0; ){
+    dest[i] = (n & 1u) ? '1' : '0';
+    n >>= 1;
+  }
+  return num;        /* always writes exactly num chars */
+}
 int 
 m_bits(int n, char *dest, size_t num){
 
