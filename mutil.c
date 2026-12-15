@@ -105,3 +105,63 @@ m_slower(char *s){
   }
   return s = st;
 }
+const char *
+m_get_longest_str(const char **strs, size_t n){
+  int longest_idx = -1;
+  size_t longest_len = 0;
+  int i = 0;
+  while(i < n){
+    if(strlen(strs[i]) > longest_len){
+      longest_len = strlen(strs[i]);
+      longest_idx = i;
+    }
+    i++;
+  }
+
+  return longest_idx == -1 ? NULL : strs[longest_idx];
+}
+int
+m_get_longest_stri(const char **strs, size_t n){
+  int longest_idx = -1;
+  size_t longest_len = 0;
+  int i = 0;
+  while(i < n){
+    if(strlen(strs[i]) > longest_len){
+      longest_len = strlen(strs[i]);
+      longest_idx = i;
+    }
+    i++;
+  }
+
+  return longest_idx;
+}
+const wchar_t *
+m_get_longest_wstr(const wchar_t **strs, size_t n){
+  int longest_idx = -1;
+  size_t longest_len = 0;
+  int i = 0;
+  while(i < n){
+    if(wcslen(strs[i]) > longest_len){
+      longest_len = wcslen(strs[i]);
+      longest_idx = i;
+    }
+    i++;
+  }
+
+  return longest_idx == -1 ? NULL : strs[longest_idx];
+}
+int
+m_get_longest_wstri(const wchar_t **strs, size_t n){
+  int longest_idx = -1;
+  size_t longest_len = 0;
+  int i = 0;
+  while(i < n){
+    if(wcslen(strs[i]) > longest_len){
+      longest_len = wcslen(strs[i]);
+      longest_idx = i;
+    }
+    i++;
+  }
+
+  return longest_idx;
+}

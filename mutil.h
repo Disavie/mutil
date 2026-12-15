@@ -7,7 +7,7 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include <stdint.h>
-
+#include <wchar.h>
 /*Reminder of using getopt
  * 
   const char *opts = "...";
@@ -115,7 +115,25 @@ size_t m_get_size_bits(const char *type);
 /*
  * @strs array of strings
  * @n length of strs
- * @return index in strs of longest string
+ * @return pointer to the longest string
  */
-int m_get_longest_str(const char **strs, size_t n);
+const char* m_get_longest_str(const char **strs, size_t n);
+/*
+ * @strs array of strings
+ * @n length of strs
+ * @return index of longest string in strs
+ */
+int m_get_longest_stri(const char **strs, size_t n);
+/*
+ * @strs array of wstrings
+ * @n length of strs
+ * @return pointer to the longest string
+ */
+const wchar_t * m_get_longest_wstr(const wchar_t **strs, size_t n);
+/*
+ * @strs array of wstrings
+ * @n length of strs
+ * @return index of longest string in strs
+ */
+int m_get_longest_wstri(const wchar_t **strs, size_t n);
 #endif
