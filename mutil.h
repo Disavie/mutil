@@ -8,6 +8,7 @@
 #include <unistd.h>
 #include <stdint.h>
 #include <wchar.h>
+#include <assert.h>
 /*Reminder of using getopt
  * 
   const char *opts = "...";
@@ -136,4 +137,21 @@ const wchar_t * m_get_longest_wstr(const wchar_t **strs, size_t n);
  * @return index of longest string in strs
  */
 int m_get_longest_wstri(const wchar_t **strs, size_t n);
+
+/*
+ * @size number to convert
+ * @dest destination
+ * @n lenth of dest
+ *
+ */
+void m_to_human_readable(long size, char *dest, size_t n);
+/*
+ * @size number to convert
+ * @dest destination
+ * @n lenth of dest
+ * Same as above but w i d e 
+ */
+void m_wto_human_readable(long size, wchar_t *dest, size_t n);
+
+
 #endif

@@ -1,4 +1,5 @@
 #include "./mutil.h"
+#include <wchar.h>
 
 mstring_t *
 m_create_mstring(const char *s){
@@ -165,3 +166,33 @@ m_get_longest_wstri(const wchar_t **strs, size_t n){
 
   return longest_idx;
 }
+void
+m_to_human_readable(long size, char *dest, size_t n){
+  assert(size >= 0);
+  static const double kb = 1024.0;
+  if(size <  kb)
+    snprintf(dest, n, "%ldB", size); 
+  else if( size >= kb && size < 1000 * kb)
+    snprintf(dest, n, "%0.2lfKB", size/kb); 
+  else if( size >= 1000 * kb && size < 1000000 * kb)
+    snprintf(dest, n, "%0.2lfMB", size/(1000.0 * kb)); 
+  else
+    snprintf(dest, n, "%0.2lfGB", size/(1000000.0 * kb)); 
+  //Dont have stuff more than a TB or idk bro
+}
+void
+m_wto_human_readable(long size, wchar_t *dest, size_t n){
+  assert(size >= 0);
+  static const double kb = 1024.0;
+  if(size <  kb)
+    swprintf(dest, n, L"%ldB", size); 
+  else if( size >= kb && size < 1000 * kb)
+    swprintf(dest, n, L"%0.2lfKB", size/(kb)); 
+  else if( size >= 1000 * kb && size < 1000000 * kb)
+    swprintf(dest, n, L"%0.2lfMB", size/(1000 * kb)); 
+  else
+    swprintf(dest, n, L"%0.2lfGB", size/(1000000 * kb)); 
+  //Dont have stuff more than a TB or idk bro
+
+}
+
