@@ -1,6 +1,7 @@
 #include "./mutil.h"
 #include <wchar.h>
 #include <sys/stat.h>
+#include <dirent.h>
 
 
 mstring_t *
@@ -236,4 +237,34 @@ m_isregp(const char *const path){
   int rc = stat(path, &s);
   assert(rc != -1);
   return S_ISREG(s.st_mode);
+
 }
+
+int
+m_count_all_entries(DIR *d){
+  assert(d != NULL);
+  long restore = telldir(d);
+  rewinddir(d);
+  int c = 0;
+  struct dirent *ent = NULL;
+  while((ent = readdir(d))){
+    c++;
+  }
+  seekdir(d, restore);
+  return c;
+}
+int
+m_count_vis_entries(DIR *d){
+  assert(d != NULL);
+  long restore = telldir(d);
+  rewinddir(d);
+  int c = 0;
+  struct dirent *ent = NULL;
+  while((ent = readdir(d))){
+    if(ent->d_name[0] != '.') c++;
+  }
+  seekdir(d, restore);
+  return c;
+}
+
+

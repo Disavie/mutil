@@ -12,7 +12,7 @@ install : lib
 lib : mutil.o
 	ar rcs ${LIB} $<
 
-mutil.o : mutil.c
+mutil.o : mutil.c mutil.h
 	cc ${CFLAGS} -c $< -o $@
 
 clean :

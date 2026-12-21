@@ -1,5 +1,6 @@
 #ifndef MUTIL_H
 #define MUTIL_H
+#define _DEFAULT_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
@@ -9,6 +10,7 @@
 #include <stdint.h>
 #include <wchar.h>
 #include <assert.h>
+#include <dirent.h>
 #include <sys/types.h>
 
 #define check_eq(rc, val, msg)\
@@ -197,4 +199,19 @@ char * m_strrstr(const char *haystack, const char *needle);
 int m_isregp(const char *const path);
 #endif
 
+/*
+ * @d DIR * where entries get counted
+ *  must not be NULL
+ * @return a count of all entries in the d
+ *  includes "..", "." and hidden
+ *
+ */
+int m_count_all_entries(DIR *d);
 
+/*
+ * @d DIR * where entries get counted
+ *  must not be NULL
+ * @return a count of all visible entries in the d
+ *  this DOESN'T count "..", and ".'  in addition to hidden
+ */
+int m_count_vis_entries(DIR *d);
