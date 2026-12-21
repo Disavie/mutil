@@ -1,5 +1,7 @@
 #include "./mutil.h"
 #include <wchar.h>
+#include <sys/stat.h>
+
 
 mstring_t *
 m_create_mstring(const char *s){
@@ -195,4 +197,43 @@ m_wto_human_readable(long size, wchar_t *dest, size_t n){
   //Dont have stuff more than a TB or idk bro
 
 }
+void
+m_mode_to_permss(mode_t mode, char *dest, size_t n){
+  assert(n >= 10);
 
+  if(S_ISDIR(mode))
+    dest[0] = 'd';
+  else if(S_ISREG(mode))
+    dest[0] = '-';
+  else if(S_ISLNK(mode))
+    dest[0] = 'l';
+  dest[1] = S_IRUSR & mode ? 'r' : '-';
+  dest[2] = S_IWUSR & mode ? 'w' : '-';
+  dest[3] = S_IXUSR & mode ? 'x' : '-';
+  dest[4] = S_IRGRP & mode ? 'r' : '-';
+  dest[5] = S_IWGRP & mode ? 'w' : '-';
+  dest[6] = S_IXGRP & mode ? 'x' : '-';
+  dest[7] = S_IROTH & mode ? 'r' : '-';
+  dest[8] = S_IWOTH & mode ? 'w' : '-';
+  dest[9] = S_IXOTH & mode ? 'x' : '-';
+
+}
+
+char *
+m_strrstr(const char *haystack, const char *needle) {
+    char *last = NULL;
+    char *p = (char *)haystack;
+
+    while ((p = strstr(p, needle)) != NULL) {
+        last = p++;
+    }
+
+    return last;
+}
+int
+m_isregp(const char *const path){
+  struct stat s;
+  int rc = stat(path, &s);
+  assert(rc != -1);
+  return S_ISREG(s.st_mode);
+}

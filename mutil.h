@@ -9,6 +9,25 @@
 #include <stdint.h>
 #include <wchar.h>
 #include <assert.h>
+#include <sys/types.h>
+
+#define check_eq(rc, val, msg)\
+  if(rc == val){\
+    const char *e = strerror(errno);\
+    fprintf(stderr, "%s: %s\n", msg, e);\
+    exit(EXIT_FAILURE);\
+  }
+#define check_neq(rc, val, msg)\
+  if(rc != val){\
+    const char *e = strerror(errno);\
+    fprintf(stderr, "%s: %s\n", msg, e);\
+    exit(EXIT_FAILURE);\
+  }
+
+#define m_is_set(flags, flag)\
+   (flags & flag)
+
+
 /*Reminder of using getopt
  * 
   const char *opts = "...";
@@ -153,5 +172,29 @@ void m_to_human_readable(long size, char *dest, size_t n);
  */
 void m_wto_human_readable(long size, wchar_t *dest, size_t n);
 
+/*
+ * @mode mode, obtained from stat.st_mode
+ * @dest output 
+ * @n length of dest, must be at least 10
+ *
+ * Writes to the first 10 bytes of dest in the form drwxrwxrwx (ls)
+ */
+void m_mode_to_permss(const mode_t mode, char *dest, size_t n);
 
+/*
+ * @haystack search
+ * @needle bro
+ * @return see below
+ * strstr in reverse, returns a pointer to the begging of needle in haystack
+ */
+char * m_strrstr(const char *haystack, const char *needle);
+
+
+/*
+ * @path inode to check
+ * @return nonegative is inode is a regular file otherwise 0
+ */
+int m_isregp(const char *const path);
 #endif
+
+
