@@ -6,7 +6,7 @@
 
 mstring_t *
 m_create_mstring(const char *s){
-  mstring_t *ms = calloc(sizeof(mstring_t), 1);
+  mstring_t *ms = calloc(1, sizeof(mstring_t));
   if(ms == NULL){
     return NULL;
   }
@@ -113,7 +113,7 @@ const char *
 m_get_longest_str(const char **strs, size_t n){
   int longest_idx = -1;
   size_t longest_len = 0;
-  int i = 0;
+  size_t i = 0;
   while(i < n){
     if(strlen(strs[i]) > longest_len){
       longest_len = strlen(strs[i]);
@@ -128,7 +128,7 @@ int
 m_get_longest_stri(const char **strs, size_t n){
   int longest_idx = -1;
   size_t longest_len = 0;
-  int i = 0;
+  size_t i = 0;
   while(i < n){
     if(strlen(strs[i]) > longest_len){
       longest_len = strlen(strs[i]);
@@ -143,7 +143,7 @@ const wchar_t *
 m_get_longest_wstr(const wchar_t **strs, size_t n){
   int longest_idx = -1;
   size_t longest_len = 0;
-  int i = 0;
+  size_t i = 0;
   while(i < n){
     if(wcslen(strs[i]) > longest_len){
       longest_len = wcslen(strs[i]);
@@ -158,7 +158,7 @@ int
 m_get_longest_wstri(const wchar_t **strs, size_t n){
   int longest_idx = -1;
   size_t longest_len = 0;
-  int i = 0;
+  size_t i = 0;
   while(i < n){
     if(wcslen(strs[i]) > longest_len){
       longest_len = wcslen(strs[i]);
@@ -267,4 +267,42 @@ m_count_vis_entries(DIR *d){
   return c;
 }
 
+int
+m_unordered_fuzzy_match(const char *restrict str, const char *restrict candidate){
+  size_t can_len = strlen(candidate);
+  for(size_t i = 0; i < can_len; i++)
+    if(strchr(str, candidate[i]) == NULL)
+      return 0;
+  return 1;
+}
+int
+m_ordered_fuzzy_match(const char *restrict str, const char *restrict candidate){
+  size_t can_len = strlen(candidate);
+  if(can_len > strlen(str)) return 0;
+  char *str_inorder = (char *)(str); // < This is probably bad practice to cast away const
+                                     //   but I know str_inorder wont modify str
+  size_t i = 0;
+  while(*str_inorder && i < can_len){
+    str_inorder = strchr(str_inorder, candidate[i]);
+    if(str_inorder == NULL)
+      return 0;
+    str_inorder++;
+    i++;
+  }
+  return i == can_len;
+}
 
+char *
+m_sreplacech(char *str, char kill, char replace){
+  char *kill_ptr = strchr(str, kill);
+  if(kill_ptr != NULL)
+    *kill_ptr = replace;
+  return str;
+}
+char *
+m_sreplacechr(char *str, char kill, char replace){
+  size_t len = strlen(str);
+  for(size_t i = 0; i < len; i++)
+    m_sreplacech(str+i, kill, replace);
+  return str;
+}

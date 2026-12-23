@@ -1,6 +1,8 @@
 #ifndef MUTIL_H
 #define MUTIL_H
+#ifndef _DEFAULT_SOURCE
 #define _DEFAULT_SOURCE
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
@@ -215,3 +217,43 @@ int m_count_all_entries(DIR *d);
  *  this DOESN'T count "..", and ".'  in addition to hidden
  */
 int m_count_vis_entries(DIR *d);
+
+/*
+ * @str string that is getting matched
+ * @candidate string that needs is characters to be present in str
+ *
+ * @return 1 if all charcters of candidate are present in str, otherwise 0
+ *
+ * Checks if all characters of candidate are present in str
+ * TODO make this work with duplicate characters in candidate
+ */
+int m_unordered_fuzzy_match(const char * str, const char * candidate);
+
+/*
+ * @str string that is getting matched
+ * @candidate string that needs is characters to be present in str
+ *
+ * @return 1 if all charcters of candidate are present, in order,
+ *  in str, otherwise 0
+ */
+int m_ordered_fuzzy_match(const char * str, const char * candidate);
+
+/*
+ * @str string that will get edited in place
+ * @kill charcter to be replaced
+ * @replace the charcter that will replace kill
+ *
+ * @return a pointer to str
+ */
+char * m_sreplacech(char *str, char kill, char replace);
+
+/*
+ * @str string that will get edited in place
+ * @kill charcter to be replaced
+ * @replace the charcter that will replace kill
+ *
+ * @return a pointer to str
+ *
+ * Replaces ALL instances of kill with replace
+ */
+char * m_sreplacechr(char *str, char kill, char replace);
